@@ -27,19 +27,23 @@ button.sub{background:#fff;color:#14558f}
 button:disabled{background:#c3ccd5;border-color:#c3ccd5;cursor:not-allowed}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
 #missing{color:#b3261e;font-size:.9rem;margin:0 0 10px}
-details{margin:18px 0;font-size:.9rem}
-summary{cursor:pointer;color:#4a5968}
 [hidden]{display:none!important}
 #notReady{display:none}
 
 #report{background:#fff;border:1px solid #d9e0e7;border-radius:10px;padding:28px 26px}
 #report h2{font-size:1.3rem;text-align:center;margin:0 0 16px}
 .meta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 20px;font-size:.9rem;margin-bottom:14px}
-.big{border:2px solid #14558f;border-radius:8px;text-align:center;padding:12px;margin-bottom:16px}
-.big .lbl{font-size:.95rem}
-.big .num{font-size:2.3rem;font-weight:700;color:#14558f;line-height:1.3}
+.big{display:flex;border:2px solid #14558f;border-radius:8px;overflow:hidden;text-align:center;margin-bottom:8px}
+.big>div{display:flex;flex-direction:column;justify-content:center;padding:12px 8px}
+.amount{flex:3}.rate{flex:2;background:#14558f;color:#fff}
+.big .lbl{font-size:.95rem;font-weight:700}
+.big .num{font-size:2.3rem;font-weight:700;color:#14558f;line-height:1.25}
+.big .rate .num{font-size:3.4rem;color:#fff}
 .big .sub2{font-size:.9rem}
-.big.up{border-color:#b3261e}.big.up .num{color:#b3261e}
+.big.up{border-color:#b3261e}.big.up .num{color:#b3261e}.big.up .rate{background:#b3261e}.big.up .rate .num{color:#fff}
+.approx{margin:0 0 14px;padding:7px 10px;border:1px solid #b7791f;background:#fff6e0;border-radius:6px;font-size:.88rem;font-weight:700}
+.fixed{display:grid;grid-template-columns:7.5em 1fr;gap:2px 10px;margin:0 0 12px;font-size:.92rem}
+.fixed dt{color:#5b6977}.fixed dd{margin:0;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:.9rem;margin-bottom:14px}
 th,td{border:1px solid #9aa7b4;padding:6px 8px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
 thead th{background:#e8eef5;text-align:center}
@@ -49,21 +53,21 @@ td.txt{text-align:left}
 .premise{font-size:.76rem;color:#4a5968;margin-top:12px}
 h3{font-size:.95rem;margin:12px 0 6px}
 
-@media (max-width:600px){.grid{grid-template-columns:1fr}#report{padding:16px 10px}table{font-size:.78rem}}
+@media screen and (max-width:600px){.big .num{font-size:1.7rem}.big .rate .num{font-size:2.3rem}.grid{grid-template-columns:1fr}#report{padding:16px 10px}table{font-size:.78rem}}
 @page{size:A4;margin:0}
 @media print{
   body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   main{max-width:none;padding:11mm 13mm}
   body{font-size:10pt;line-height:1.45}
   #report h2{margin-bottom:8px}.meta{margin-bottom:8px}
-  .big{padding:6px;margin-bottom:10px}.big .num{font-size:2rem}
+  .big{margin-bottom:6px}.big>div{padding:6px}.big .num{font-size:2rem}.big .rate .num{font-size:3rem}.approx{margin-bottom:8px;padding:4px 8px}
   th,td{padding:3px 7px}table{margin-bottom:8px}h3{margin:6px 0 4px}.note{min-height:0;padding:5px 8px}.premise{margin-top:6px}
   #report:not([hidden]) ~ *{display:none!important}
   #report[hidden]{display:none!important}
   #notReady.show{display:block}
   .screen{display:none!important}
   #report{border:0;padding:0}
-  tr,.big{break-inside:avoid}
+  tr,.big,.approx{break-inside:avoid}
 }
 </style>
 </head>
@@ -87,7 +91,7 @@ h3{font-size:.95rem;margin:12px 0 6px}
 <section>
 <h2>2. 入れ替え前のソフト</h2>
 <div class="grid">
-<label class="wide"><span class="req">製品名</span><input id="on" maxlength="80"></label>
+<label class="wide"><span class="req">製品名</span><input id="on" maxlength="80" placeholder="請求書に書かれた製品名"></label>
 <label><span class="req">台数</span><input id="oc" type="text" inputmode="decimal" maxlength="12"></label>
 <label><span class="req">金額（円）</span><small>（請求書・見積書の金額）</small><input id="oa" type="text" inputmode="decimal" maxlength="12"></label>
 <label><span class="req">何の金額か</span><select id="ou">
@@ -106,21 +110,9 @@ h3{font-size:.95rem;margin:12px 0 6px}
 
 <section>
 <h2>3. 入れ替え後のソフト</h2>
+<dl class="fixed" id="fixed"></dl>
 <div class="grid">
-<label class="wide"><span class="req">製品名</span><input id="pn" maxlength="80"></label>
-<label class="wide">提供元<input id="pv" maxlength="60"></label>
 <label><span class="req">更新した台数</span><input id="nc" type="text" inputmode="decimal" maxlength="12"></label>
-<label><span class="req">金額（円）</span><input id="u" type="text" inputmode="decimal" maxlength="12"></label>
-<label><span class="req">何の金額か</span><select id="uu">
-<option value="dm">1台あたり・1か月</option>
-<option value="dy">1台あたり・1年</option>
-<option value="tm">全台の合計・1か月</option>
-<option value="ty">全台の合計・1年</option>
-</select></label>
-<label><span class="req">消費税</span><select id="ut"><option value="ex">税抜</option><option value="in">税込</option></select></label>
-<label>契約期間（月）<input id="m" type="text" inputmode="decimal" maxlength="12"></label>
-<label>導入時の初期費用（円）<small>　上と同じ消費税区分</small><input id="init" type="text" inputmode="decimal" maxlength="12"></label>
-<label class="wide">ほかにかかる年間費用（円）<small>　保守料など。上と同じ消費税区分</small><input id="nx" type="text" inputmode="decimal" maxlength="12"></label>
 </div>
 </section>
 
@@ -130,7 +122,6 @@ h3{font-size:.95rem;margin:12px 0 6px}
 </section>
 </form>
 
-<p id="differ" class="hint" hidden></p>
 <p id="missing"></p>
 <div class="actions">
 <button id="print" type="button" disabled>PDFで保存する</button>
@@ -144,7 +135,11 @@ h3{font-size:.95rem;margin:12px 0 6px}
 <div id="report" hidden>
 <h2>ウイルス対策ソフト入れ替えによる費用削減報告</h2>
 <div class="meta"><span id="rDate"></span><span id="rFac"></span><span id="rPerson"></span></div>
-<div class="big" id="big"><div class="lbl" id="rLabel"></div><div class="num" id="rSave"></div><div class="sub2" id="rSub"></div></div>
+<div class="big" id="big">
+<div class="amount"><div class="lbl" id="rLabel"></div><div class="num" id="rSave"></div><div class="sub2" id="rSub"></div></div>
+<div class="rate"><div class="lbl" id="rRateLabel"></div><div class="num" id="rRate"></div></div>
+</div>
+<p class="approx" id="rApprox"></p>
 <table>
 <thead><tr><th></th><th>入れ替え前</th><th>入れ替え後</th></tr></thead>
 <tbody id="rBody"></tbody>
@@ -155,20 +150,14 @@ h3{font-size:.95rem;margin:12px 0 6px}
 <p class="premise" id="rPremise"></p>
 </div>
 
-<details class="screen" id="admin">
-<summary>配布リンクを作る（設定する人向け）</summary>
-<p>いま「2. 製品名」と「3. 入れ替え後のソフト」に入っている内容（台数と初期費用は除く）を、入力済みで開けるリンクにします。リンクの # より後ろはサーバーに送られません。リンクを知っている人には内容が見えます。</p>
-<button type="button" class="sub" id="mk">リンクを作ってコピー</button>
-<textarea id="link" rows="3" readonly aria-label="配布リンク"></textarea>
-<p id="copied" class="hint"></p>
-</details>
 </main>
 
 <script>
 "use strict";
 const TAX = 0.1, KEY = "av-report-v1";
-const IDS = ["fac","person","date","switch","on","oc","oa","ou","ot","oy","ox","pn","pv","nc","u","uu","ut","m","init","nx","memo"];
-const LINK_IDS = ["on","pn","pv","u","uu","ut","m","nx"];
+const NEW = { name: "セキュアエンドポイントサービス(Va) EPP for PC(Va) 2年プラン", provider: "USEN ICT Solutions",
+              monthly: 165, months: 24 };  // 月額は1台あたり・税込。初期費用とほかの費用は0円
+const IDS = ["fac","person","date","switch","on","oc","oa","ou","ot","oy","ox","nc","memo"];
 const $ = id => document.getElementById(id);
 const num = id => {
   const s = $(id).value.normalize("NFKC").replace(/[,\s円¥]/g, "");
@@ -181,25 +170,14 @@ function today(){
   const d = new Date();
   return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 }
-function setField(id, v){
-  const el = $(id), old = el.value;
-  el.value = v;
-  if (el.tagName === "SELECT" && el.value !== v) el.value = old;
-}
 function load(){
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  IDS.forEach(id => { if (id !== "date" && typeof saved[id] === "string") setField(id, saved[id]); });
-  // 配布リンクの値は、新しいリンクを開いたときだけ上書きする（再読込で手直しが戻らないように）
-  if (location.hash.length > 1 && saved.hash !== location.hash) {
-    new URLSearchParams(location.hash.slice(1)).forEach((v, k) => {
-      if (LINK_IDS.includes(k)) setField(k, $(k).maxLength > 0 ? v.slice(0, $(k).maxLength) : v);
-    });
-  }
+  IDS.forEach(id => { if (id !== "date" && typeof saved[id] === "string") $(id).value = saved[id]; });
   if (!$("date").value) $("date").value = today();
 }
 function save(){
-  const data = { hash: location.hash };
+  const data = {};
   IDS.forEach(id => data[id] = $(id).value);
   try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
 }
@@ -218,9 +196,8 @@ function missing(){
   text("on","入れ替え前の製品名"); count("oc","入れ替え前の台数"); money("oa","入れ替え前の金額");
   text("ou","入れ替え前の「何の金額か」"); text("ot","入れ替え前の消費税");
   if ($("ou").value === "tn" && !(Number.isInteger(num("oy")) && num("oy") >= 1 && num("oy") <= 10)) m.push("一括払いの年数（1〜10）");
-  text("pn","入れ替え後の製品名"); count("nc","更新した台数"); money("u","入れ替え後の金額");
-  [["ox","入れ替え前のほかの年間費用"],["nx","入れ替え後のほかの年間費用"],["init","初期費用"],["m","契約期間"]]
-    .forEach(([id, name]) => { if ($(id).value.trim() && Number.isNaN(num(id))) m.push(name); });
+  count("nc","更新した台数");
+  if ($("ox").value.trim() && Number.isNaN(num("ox"))) m.push("入れ替え前のほかの年間費用");
   return m;
 }
 
@@ -239,33 +216,35 @@ function render(){
   $("print").disabled = lack.length > 0;
   $("report").hidden = lack.length > 0;
   $("notReady").className = lack.length ? "show" : "";
-  const link = new URLSearchParams(location.hash.slice(1));
-  const changed = [["u","金額"],["uu","何の金額か"],["ut","消費税"]]
-    .filter(([id]) => link.has(id) && link.get(id) !== $(id).value).map(x => x[1]);
-  const differ = changed.length ? "※入れ替え後の「" + changed.join("・") + "」が、配布された値と違います。" : "";
-  $("differ").textContent = differ; $("differ").hidden = !differ;
   if (lack.length) return;
 
   const oc = num("oc"), nc = num("nc");
   const o = annual(num("oa"), $("ou").value, oc, num("oy"), num("ox") || 0, $("ot").value);
-  const n = annual(num("u"), $("uu").value, nc, 1, num("nx") || 0, $("ut").value);
+  const n = annual(NEW.monthly, "dm", nc, 1, 0, "in");
   const save_ = o.inc - n.inc, saveEx = o.ex - n.ex, up = save_ < 0;
 
   $("rDate").textContent = "提出日：" + jpDate($("date").value);
   $("rFac").textContent = "事業所：" + $("fac").value.trim();
   $("rPerson").textContent = "担当者：" + $("person").value.trim();
   $("big").className = "big" + (up ? " up" : "");
-  $("rLabel").textContent = up ? "年間の費用増加額（税込）" : "年間の費用削減額（税込）";
+  $("rLabel").textContent = up ? "年間の費用増加額（税込・概算）" : "年間の費用削減額（税込・概算／最大）";
   $("rSave").textContent = yen(Math.abs(save_));
-  $("rSub").textContent = "税抜 " + yen(Math.abs(saveEx)) + "　／　" + (up ? "増加率 " : "削減率 ") + (Math.abs(save_)/o.inc*100).toFixed(1) + "%";
+  $("rSub").textContent = "税抜 " + yen(Math.abs(saveEx));
+  $("rRateLabel").textContent = up ? "増加率" : "削減率";
+  $("rRate").textContent = (Math.abs(save_)/o.inc*100).toFixed(1) + "%";
+  $("rApprox").textContent = up ? "※前のソフトの契約期間が残っているため、この金額は概算です。"
+    : "※前のソフトの契約期間が残っているため、この削減額（年間・2年分とも）は概算です（削減できる費用の最大値です）。";
 
   const body = $("rBody"); body.textContent = "";
-  body.appendChild(row("製品名", $("on").value.trim(), $("pn").value.trim() + ($("pv").value.trim() ? "（" + $("pv").value.trim() + "）" : ""), "txt"));
+  body.appendChild(row("製品名", $("on").value.trim(), NEW.name + "（" + NEW.provider + "）", "txt"));
   body.appendChild(row("台数", oc + "台", nc + "台"));
-  const entered = (amount, unit, tax, years, more) => yen(num(amount)) + "（" + UNIT[$(unit).value] +
-    ($(unit).value === "tn" ? "・" + num(years) + "年分" : "") + "・" + ($(tax).value === "in" ? "税込" : "税抜") + "）" +
-    (num(more) > 0 ? "＋ほかの年間費用 " + yen(num(more)) : "");
-  body.appendChild(row("入力した金額", entered("oa","ou","ot","oy","ox"), entered("u","uu","ut","oy","nx")));
+  const taxWord = $("ot").value === "in" ? "税込" : "税抜";
+  body.appendChild(row("料金", yen(num("oa")) + "（" + UNIT[$("ou").value] +
+    ($("ou").value === "tn" ? "・" + num("oy") + "年分" : "") + "・" + taxWord + "）",
+    yen(NEW.monthly) + "（" + UNIT.dm + "・税込）"));
+  const more = num("ox") || 0;
+  body.appendChild(row("ほかの年間費用", more > 0 ? yen(more) + "（" + taxWord + "）" : "0円", "0円"));
+  body.appendChild(row("初期費用", "－", "0円"));
   body.appendChild(row("1台あたり年額（税込）", yen(o.inc/oc), yen(n.inc/nc)));
   body.appendChild(row("年間費用（税抜）", yen(o.ex), yen(n.ex)));
   body.appendChild(row("年間費用（税込）", yen(o.inc), yen(n.inc)));
@@ -273,14 +252,7 @@ function render(){
   const extra = $("rExtra"); extra.textContent = "";
   const rows = [];
   const word = v => yen(Math.abs(v)) + (v < 0 ? "の増加" : "の削減");
-  const m = num("m");
-  if (m >= 1 && m !== 12) rows.push(["契約期間（" + (m % 12 ? m + "か月" : m/12 + "年") + "）の合計（税込）", word(save_*m/12)]);
-  const init = num("init") || 0;
-  if (init > 0) {
-    const inc = $("ut").value === "ex" ? Math.round(init*(1+TAX)) : Math.round(init);
-    rows.push(["導入時の初期費用（税込）", yen(inc)]);
-    rows.push(["初年度の差引（税込）", word(save_ - inc)]);
-  }
+  rows.push(["契約期間（" + NEW.months/12 + "年）の合計（税込・概算／最大）", word(save_*NEW.months/12)]);
   if (oc !== nc) {
     const price = Math.round((o.inc/oc - n.inc/nc) * nc);
     rows.push(["内訳：単価の違いによる分", word(price)]);
@@ -296,7 +268,7 @@ function render(){
     t.appendChild(tb); extra.appendChild(t);
   }
   $("rMemo").textContent = $("memo").value.trim().split(/\n+/).reduce((s, line, i) => s + (i ? (i < 5 ? "\n" : " ") : "") + line, "") || "なし";
-  $("rPremise").textContent = "計算の前提：消費税10%。入れ替え前後の費用を1年分に換算して比較（削減額＝入れ替え前の年間費用−入れ替え後の年間費用）。年間費用には「ほかの年間費用」を含み、導入時の初期費用は含みません。金額は担当者の入力値によります。" + differ;
+  $("rPremise").textContent = "計算の前提：消費税10%。入れ替え前後の費用を1年分に換算して比較（削減額＝入れ替え前の年間費用−入れ替え後の年間費用）。年間費用には「ほかの年間費用」を含みます。新ソフトは2年契約・初期費用0円。入れ替え前の金額は担当者の入力値です。";
 }
 
 function fileName(){
@@ -305,7 +277,6 @@ function fileName(){
 const baseTitle = document.title;
 window.addEventListener("beforeprint", () => { document.title = fileName(); });
 window.addEventListener("afterprint", () => { document.title = baseTitle; });
-window.addEventListener("hashchange", () => { load(); render(); save(); });
 $("f").addEventListener("input", () => { render(); save(); });
 $("print").addEventListener("click", () => window.print());
 $("clear").addEventListener("click", () => {
@@ -313,17 +284,11 @@ $("clear").addEventListener("click", () => {
   try { localStorage.removeItem(KEY); } catch (e) {}
   $("f").reset(); load(); render();
 });
-$("mk").addEventListener("click", () => {
-  const p = new URLSearchParams();
-  LINK_IDS.forEach(id => { if ($(id).value !== "") p.set(id, $(id).value); });
-  $("link").value = location.href.split("#")[0] + "#" + p.toString();
-  $("link").select();
-  const done = ok => $("copied").textContent = (ok ? "コピーしました。" : "コピーできないときは、上の欄を選んで Ctrl+C を押してください。")
-    + (location.protocol === "file:" ? "（注意：いまはPC内のファイルを開いているため、このリンクは他の人には使えません）" : "");
-  if (navigator.clipboard) navigator.clipboard.writeText($("link").value).then(() => done(true), () => done(false));
-  else done(false);
+[["製品名", NEW.name], ["提供元", NEW.provider], ["料金", "1台あたり 月" + NEW.monthly + "円（税込）"],
+ ["契約期間", NEW.months/12 + "年（" + NEW.months/12 + "年縛り）"], ["初期費用", "0円"], ["ほかの費用", "0円"]].forEach(([k, v]) => {
+  const dt = document.createElement("dt"), dd = document.createElement("dd");
+  dt.textContent = k; dd.textContent = v; $("fixed").append(dt, dd);
 });
-
 load(); render(); save();
 </script>
 </body>
