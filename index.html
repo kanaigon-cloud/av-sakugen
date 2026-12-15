@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>ウイルス対策ソフト入れ替え 費用削減報告</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#1c2733;font:16px/1.6 "Yu Gothic UI","Meiryo",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:8px 0 4px}
+.lead{margin:0 0 14px;color:#4a5968;font-size:.95rem}
+section{background:#fff;border:1px solid #d9e0e7;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+h2{font-size:1.05rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.wide{grid-column:1/-1}
+label{display:block;font-size:.88rem;font-weight:700}
+label small,.hint{font-weight:400;color:#5b6977;font-size:.82rem}
+.req::after{content:" 必須";color:#b3261e;font-size:.75rem}
+input,select,textarea{width:100%;margin-top:3px;padding:8px 10px;font:inherit;border:1px solid #aab6c2;border-radius:6px;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #7cb1e8;outline-offset:1px}
+button{font:inherit;font-weight:700;border-radius:8px;padding:11px 20px;border:1px solid #14558f;background:#14558f;color:#fff;cursor:pointer}
+button.sub{background:#fff;color:#14558f}
+button:disabled{background:#c3ccd5;border-color:#c3ccd5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+#missing{color:#b3261e;font-size:.9rem;margin:0 0 10px}
+details{margin:18px 0;font-size:.9rem}
+summary{cursor:pointer;color:#4a5968}
+[hidden]{display:none!important}
+#notReady{display:none}
+
+#report{background:#fff;border:1px solid #d9e0e7;border-radius:10px;padding:28px 26px}
+#report h2{font-size:1.3rem;text-align:center;margin:0 0 16px}
+.meta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 20px;font-size:.9rem;margin-bottom:14px}
+.big{border:2px solid #14558f;border-radius:8px;text-align:center;padding:12px;margin-bottom:16px}
+.big .lbl{font-size:.95rem}
+.big .num{font-size:2.3rem;font-weight:700;color:#14558f;line-height:1.3}
+.big .sub2{font-size:.9rem}
+.big.up{border-color:#b3261e}.big.up .num{color:#b3261e}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-bottom:14px}
+th,td{border:1px solid #9aa7b4;padding:6px 8px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+thead th{background:#e8eef5;text-align:center}
+tbody th{background:#f4f7fa;text-align:left;width:26%}
+td.txt{text-align:left}
+.note{white-space:pre-wrap;border:1px solid #9aa7b4;padding:8px 10px;font-size:.9rem;min-height:3em;overflow-wrap:anywhere}
+.premise{font-size:.76rem;color:#4a5968;margin-top:12px}
+h3{font-size:.95rem;margin:12px 0 6px}
+
+@media (max-width:600px){.grid{grid-template-columns:1fr}#report{padding:16px 10px}table{font-size:.78rem}}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{max-width:none;padding:11mm 13mm}
+  body{font-size:10pt;line-height:1.45}
+  #report h2{margin-bottom:8px}.meta{margin-bottom:8px}
+  .big{padding:6px;margin-bottom:10px}.big .num{font-size:2rem}
+  th,td{padding:3px 7px}table{margin-bottom:8px}h3{margin:6px 0 4px}.note{min-height:0;padding:5px 8px}.premise{margin-top:6px}
+  #report:not([hidden]) ~ *{display:none!important}
+  #report[hidden]{display:none!important}
+  #notReady.show{display:block}
+  .screen{display:none!important}
+  #report{border:0;padding:0}
+  tr,.big{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="screen">
+<h1>ウイルス対策ソフト入れ替え 費用削減報告</h1>
+<p class="lead">事業所ごとに入力すると、年間の削減額を計算して報告書（PDF）を作れます。入力した内容はどこにも送信しません。この端末のブラウザには残るので、共用のパソコンでは提出後に「入力を消す」を押してください。</p>
+
+<form id="f" autocomplete="off" onsubmit="return false">
+<section>
+<h2>1. 事業所</h2>
+<div class="grid">
+<label><span class="req">事業所名</span><input id="fac" maxlength="60"></label>
+<label><span class="req">担当者名</span><input id="person" maxlength="40"></label>
+<label>提出日<input id="date" type="date"></label>
+<label>切り替えた月<input id="switch" type="month"></label>
+</div>
+</section>
+
+<section>
+<h2>2. 入れ替え前のソフト</h2>
+<div class="grid">
+<label class="wide"><span class="req">製品名</span><input id="on" maxlength="80"></label>
+<label><span class="req">台数</span><input id="oc" type="text" inputmode="decimal" maxlength="12"></label>
+<label><span class="req">金額（円）</span><small>（請求書・見積書の金額）</small><input id="oa" type="text" inputmode="decimal" maxlength="12"></label>
+<label><span class="req">何の金額か</span><select id="ou">
+<option value="">選んでください</option>
+<option value="dy">1台あたり・1年</option>
+<option value="dm">1台あたり・1か月</option>
+<option value="ty">全台の合計・1年</option>
+<option value="tm">全台の合計・1か月</option>
+<option value="tn">全台の合計・複数年分の一括払い</option>
+</select></label>
+<label><span class="req">消費税</span><select id="ot"><option value="">選んでください</option><option value="in">税込</option><option value="ex">税抜</option></select></label>
+<label id="oyWrap" hidden><span class="req">何年分の一括か</span><input id="oy" type="text" inputmode="decimal" maxlength="12"></label>
+<label class="wide">ほかにかかっていた年間費用（円）<small>　保守料・手数料など、上の金額に含まれていない分。消費税は上と同じ区分</small><input id="ox" type="text" inputmode="decimal" maxlength="12"></label>
+</div>
+</section>
+
+<section>
+<h2>3. 入れ替え後のソフト</h2>
+<div class="grid">
+<label class="wide"><span class="req">製品名</span><input id="pn" maxlength="80"></label>
+<label class="wide">提供元<input id="pv" maxlength="60"></label>
+<label><span class="req">更新した台数</span><input id="nc" type="text" inputmode="decimal" maxlength="12"></label>
+<label><span class="req">金額（円）</span><input id="u" type="text" inputmode="decimal" maxlength="12"></label>
+<label><span class="req">何の金額か</span><select id="uu">
+<option value="dm">1台あたり・1か月</option>
+<option value="dy">1台あたり・1年</option>
+<option value="tm">全台の合計・1か月</option>
+<option value="ty">全台の合計・1年</option>
+</select></label>
+<label><span class="req">消費税</span><select id="ut"><option value="ex">税抜</option><option value="in">税込</option></select></label>
+<label>契約期間（月）<input id="m" type="text" inputmode="decimal" maxlength="12"></label>
+<label>導入時の初期費用（円）<small>　上と同じ消費税区分</small><input id="init" type="text" inputmode="decimal" maxlength="12"></label>
+<label class="wide">ほかにかかる年間費用（円）<small>　保守料など。上と同じ消費税区分</small><input id="nx" type="text" inputmode="decimal" maxlength="12"></label>
+</div>
+</section>
+
+<section>
+<h2>4. 備考（任意）</h2>
+<textarea id="memo" rows="3" maxlength="200" placeholder="例：更新期限に合わせて切り替えた。"></textarea>
+</section>
+</form>
+
+<p id="differ" class="hint" hidden></p>
+<p id="missing"></p>
+<div class="actions">
+<button id="print" type="button" disabled>PDFで保存する</button>
+<button id="clear" type="button" class="sub">入力を消す</button>
+</div>
+<p class="hint">ボタンを押すと印刷画面が開きます。送信先（プリンター）で「PDFに保存」を選んで保存し、そのPDFを提出してください。</p>
+</div>
+
+<p id="notReady">未入力または誤りのある項目があるため、報告書は作れません。</p>
+
+<div id="report" hidden>
+<h2>ウイルス対策ソフト入れ替えによる費用削減報告</h2>
+<div class="meta"><span id="rDate"></span><span id="rFac"></span><span id="rPerson"></span></div>
+<div class="big" id="big"><div class="lbl" id="rLabel"></div><div class="num" id="rSave"></div><div class="sub2" id="rSub"></div></div>
+<table>
+<thead><tr><th></th><th>入れ替え前</th><th>入れ替え後</th></tr></thead>
+<tbody id="rBody"></tbody>
+</table>
+<div id="rExtra"></div>
+<h3>備考</h3>
+<div class="note" id="rMemo"></div>
+<p class="premise" id="rPremise"></p>
+</div>
+
+<details class="screen" id="admin">
+<summary>配布リンクを作る（設定する人向け）</summary>
+<p>いま「2. 製品名」と「3. 入れ替え後のソフト」に入っている内容（台数と初期費用は除く）を、入力済みで開けるリンクにします。リンクの # より後ろはサーバーに送られません。リンクを知っている人には内容が見えます。</p>
+<button type="button" class="sub" id="mk">リンクを作ってコピー</button>
+<textarea id="link" rows="3" readonly aria-label="配布リンク"></textarea>
+<p id="copied" class="hint"></p>
+</details>
+</main>
+
+<script>
+"use strict";
+const TAX = 0.1, KEY = "av-report-v1";
+const IDS = ["fac","person","date","switch","on","oc","oa","ou","ot","oy","ox","pn","pv","nc","u","uu","ut","m","init","nx","memo"];
+const LINK_IDS = ["on","pn","pv","u","uu","ut","m","nx"];
+const $ = id => document.getElementById(id);
+const num = id => {
+  const s = $(id).value.normalize("NFKC").replace(/[,\s円¥]/g, "");
+  return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+};
+const UNIT = { dy: "1台あたり・1年", dm: "1台あたり・1か月", ty: "全台の合計・1年", tm: "全台の合計・1か月", tn: "一括払い" };
+const yen = v => Math.round(v).toLocaleString("ja-JP") + "円";
+
+function today(){
+  const d = new Date();
+  return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function setField(id, v){
+  const el = $(id), old = el.value;
+  el.value = v;
+  if (el.tagName === "SELECT" && el.value !== v) el.value = old;
+}
+function load(){
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  IDS.forEach(id => { if (id !== "date" && typeof saved[id] === "string") setField(id, saved[id]); });
+  // 配布リンクの値は、新しいリンクを開いたときだけ上書きする（再読込で手直しが戻らないように）
+  if (location.hash.length > 1 && saved.hash !== location.hash) {
+    new URLSearchParams(location.hash.slice(1)).forEach((v, k) => {
+      if (LINK_IDS.includes(k)) setField(k, $(k).maxLength > 0 ? v.slice(0, $(k).maxLength) : v);
+    });
+  }
+  if (!$("date").value) $("date").value = today();
+}
+function save(){
+  const data = { hash: location.hash };
+  IDS.forEach(id => data[id] = $(id).value);
+  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+}
+
+function annual(amount, unit, count, years, extra, tax){
+  const base = { dm: amount*count*12, dy: amount*count, tm: amount*12, ty: amount, tn: amount/years }[unit] + extra;
+  return tax === "ex" ? { ex: Math.round(base), inc: Math.round(base*(1+TAX)) }
+                      : { ex: Math.round(base/(1+TAX)), inc: Math.round(base) };
+}
+function missing(){
+  const m = [];
+  const text = (id, name) => { if (!$(id).value.trim()) m.push(name); };
+  const count = (id, name) => { const v = num(id); if (!(Number.isInteger(v) && v >= 1)) m.push(name); };
+  const money = (id, name) => { if (!(num(id) > 0)) m.push(name); };
+  text("date","提出日"); text("fac","事業所名"); text("person","担当者名");
+  text("on","入れ替え前の製品名"); count("oc","入れ替え前の台数"); money("oa","入れ替え前の金額");
+  text("ou","入れ替え前の「何の金額か」"); text("ot","入れ替え前の消費税");
+  if ($("ou").value === "tn" && !(Number.isInteger(num("oy")) && num("oy") >= 1 && num("oy") <= 10)) m.push("一括払いの年数（1〜10）");
+  text("pn","入れ替え後の製品名"); count("nc","更新した台数"); money("u","入れ替え後の金額");
+  [["ox","入れ替え前のほかの年間費用"],["nx","入れ替え後のほかの年間費用"],["init","初期費用"],["m","契約期間"]]
+    .forEach(([id, name]) => { if ($(id).value.trim() && Number.isNaN(num(id))) m.push(name); });
+  return m;
+}
+
+function row(label, a, b, cls){
+  const tr = document.createElement("tr");
+  const th = document.createElement("th"); th.textContent = label; tr.appendChild(th);
+  [a, b].forEach(v => { const td = document.createElement("td"); td.textContent = v; if (cls) td.className = cls; tr.appendChild(td); });
+  return tr;
+}
+function jpDate(s){ const p = s.split("-"); return p[0] ? p[0]+"年"+Number(p[1])+"月"+(p[2] ? Number(p[2])+"日" : "") : ""; }
+
+function render(){
+  $("oyWrap").hidden = $("ou").value !== "tn";
+  const lack = missing();
+  $("missing").textContent = lack.length ? "未入力または誤りのある項目：" + lack.join("、") : "";
+  $("print").disabled = lack.length > 0;
+  $("report").hidden = lack.length > 0;
+  $("notReady").className = lack.length ? "show" : "";
+  const link = new URLSearchParams(location.hash.slice(1));
+  const changed = [["u","金額"],["uu","何の金額か"],["ut","消費税"]]
+    .filter(([id]) => link.has(id) && link.get(id) !== $(id).value).map(x => x[1]);
+  const differ = changed.length ? "※入れ替え後の「" + changed.join("・") + "」が、配布された値と違います。" : "";
+  $("differ").textContent = differ; $("differ").hidden = !differ;
+  if (lack.length) return;
+
+  const oc = num("oc"), nc = num("nc");
+  const o = annual(num("oa"), $("ou").value, oc, num("oy"), num("ox") || 0, $("ot").value);
+  const n = annual(num("u"), $("uu").value, nc, 1, num("nx") || 0, $("ut").value);
+  const save_ = o.inc - n.inc, saveEx = o.ex - n.ex, up = save_ < 0;
+
+  $("rDate").textContent = "提出日：" + jpDate($("date").value);
+  $("rFac").textContent = "事業所：" + $("fac").value.trim();
+  $("rPerson").textContent = "担当者：" + $("person").value.trim();
+  $("big").className = "big" + (up ? " up" : "");
+  $("rLabel").textContent = up ? "年間の費用増加額（税込）" : "年間の費用削減額（税込）";
+  $("rSave").textContent = yen(Math.abs(save_));
+  $("rSub").textContent = "税抜 " + yen(Math.abs(saveEx)) + "　／　" + (up ? "増加率 " : "削減率 ") + (Math.abs(save_)/o.inc*100).toFixed(1) + "%";
+
+  const body = $("rBody"); body.textContent = "";
+  body.appendChild(row("製品名", $("on").value.trim(), $("pn").value.trim() + ($("pv").value.trim() ? "（" + $("pv").value.trim() + "）" : ""), "txt"));
+  body.appendChild(row("台数", oc + "台", nc + "台"));
+  const entered = (amount, unit, tax, years, more) => yen(num(amount)) + "（" + UNIT[$(unit).value] +
+    ($(unit).value === "tn" ? "・" + num(years) + "年分" : "") + "・" + ($(tax).value === "in" ? "税込" : "税抜") + "）" +
+    (num(more) > 0 ? "＋ほかの年間費用 " + yen(num(more)) : "");
+  body.appendChild(row("入力した金額", entered("oa","ou","ot","oy","ox"), entered("u","uu","ut","oy","nx")));
+  body.appendChild(row("1台あたり年額（税込）", yen(o.inc/oc), yen(n.inc/nc)));
+  body.appendChild(row("年間費用（税抜）", yen(o.ex), yen(n.ex)));
+  body.appendChild(row("年間費用（税込）", yen(o.inc), yen(n.inc)));
+
+  const extra = $("rExtra"); extra.textContent = "";
+  const rows = [];
+  const word = v => yen(Math.abs(v)) + (v < 0 ? "の増加" : "の削減");
+  const m = num("m");
+  if (m >= 1 && m !== 12) rows.push(["契約期間（" + (m % 12 ? m + "か月" : m/12 + "年") + "）の合計（税込）", word(save_*m/12)]);
+  const init = num("init") || 0;
+  if (init > 0) {
+    const inc = $("ut").value === "ex" ? Math.round(init*(1+TAX)) : Math.round(init);
+    rows.push(["導入時の初期費用（税込）", yen(inc)]);
+    rows.push(["初年度の差引（税込）", word(save_ - inc)]);
+  }
+  if (oc !== nc) {
+    const price = Math.round((o.inc/oc - n.inc/nc) * nc);
+    rows.push(["内訳：単価の違いによる分", word(price)]);
+    rows.push(["内訳：台数の違いによる分", word(save_ - price)]);
+  }
+  if ($("switch").value) rows.push(["切り替えた月", jpDate($("switch").value)]);
+  if (rows.length) {
+    const t = document.createElement("table"), tb = document.createElement("tbody");
+    rows.forEach(r => {
+      const tr = document.createElement("tr"), th = document.createElement("th"), td = document.createElement("td");
+      th.textContent = r[0]; th.style.width = "55%"; td.textContent = r[1]; tr.append(th, td); tb.appendChild(tr);
+    });
+    t.appendChild(tb); extra.appendChild(t);
+  }
+  $("rMemo").textContent = $("memo").value.trim().split(/\n+/).reduce((s, line, i) => s + (i ? (i < 5 ? "\n" : " ") : "") + line, "") || "なし";
+  $("rPremise").textContent = "計算の前提：消費税10%。入れ替え前後の費用を1年分に換算して比較（削減額＝入れ替え前の年間費用−入れ替え後の年間費用）。年間費用には「ほかの年間費用」を含み、導入時の初期費用は含みません。金額は担当者の入力値によります。" + differ;
+}
+
+function fileName(){
+  return "セキュリティソフト削減報告_" + ($("fac").value.trim() || "事業所").replace(/[\\/:*?"<>|]/g, "") + "_" + $("date").value;
+}
+const baseTitle = document.title;
+window.addEventListener("beforeprint", () => { document.title = fileName(); });
+window.addEventListener("afterprint", () => { document.title = baseTitle; });
+window.addEventListener("hashchange", () => { load(); render(); save(); });
+$("f").addEventListener("input", () => { render(); save(); });
+$("print").addEventListener("click", () => window.print());
+$("clear").addEventListener("click", () => {
+  if (!confirm("入力した内容をすべて消しますか？")) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  $("f").reset(); load(); render();
+});
+$("mk").addEventListener("click", () => {
+  const p = new URLSearchParams();
+  LINK_IDS.forEach(id => { if ($(id).value !== "") p.set(id, $(id).value); });
+  $("link").value = location.href.split("#")[0] + "#" + p.toString();
+  $("link").select();
+  const done = ok => $("copied").textContent = (ok ? "コピーしました。" : "コピーできないときは、上の欄を選んで Ctrl+C を押してください。")
+    + (location.protocol === "file:" ? "（注意：いまはPC内のファイルを開いているため、このリンクは他の人には使えません）" : "");
+  if (navigator.clipboard) navigator.clipboard.writeText($("link").value).then(() => done(true), () => done(false));
+  else done(false);
+});
+
+load(); render(); save();
+</script>
+</body>
+</html>
